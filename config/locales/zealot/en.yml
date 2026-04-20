@@ -156,6 +156,7 @@ en:
       github: Github
       gitlab: Gitlab
       google_oauth: Google OAuth
+      dingtalk: DingTalk
       smtp: Email SMTP
       mailer_default_from: Default email send from
       mailer_default_reply_to: Default email reply to
@@ -1168,6 +1169,7 @@ en:
           gitlab: Gitlab
           github: Github
           openidconnect: OpenID
+          dingtalk: DingTalk
   helpers:
     submit:
       # user:

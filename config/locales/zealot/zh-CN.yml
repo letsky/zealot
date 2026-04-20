@@ -154,6 +154,7 @@ zh-CN:
       gitlab: Gitlab
       github: Github
       google_oauth: Google OAuth
+      dingtalk: 钉钉
       smtp: 邮件配置
       mailer_default_from: 发送地址
       mailer_default_reply_to: 回复地址
@@ -1185,6 +1186,7 @@ zh-CN:
           github: "Github "
           gitea: "Gitea "
           openidconnect: "OpenID "
+          dingtalk: "钉钉 "
   helpers:
     submit:
       # create: 新建%{model}

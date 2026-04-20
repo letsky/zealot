@@ -93,6 +93,12 @@ class Setting < RailsSettings::Base
       required_org: ENV['GITEA_REQUIRED_ORG']
     }, validates: { json: { format: :hash } }
 
+    field :dingtalk, type: :hash, display: true, restart_required: true, default: {
+      enabled: to_bool(ENV['DINGTALK_ENABLED'] || false),
+      app_id: ENV['DINGTALK_APP_ID'],
+      app_secret: ENV['DINGTALK_APP_SECRET'],
+    }, validates: { json: { format: :hash } }
+
     field :google_oauth, type: :hash, display: true, restart_required: true, default: {
       enabled: to_bool(ENV['GOOGLE_OAUTH_ENABLED'] || false),
       client_id: ENV['GOOGLE_CLIENT_ID'],

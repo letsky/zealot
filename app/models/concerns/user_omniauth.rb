@@ -62,4 +62,8 @@ module UserOmniauth
   def enabled_gitea?
     defined?(OmniAuth::Strategies::Gitea) && Setting.gitea[:enabled]
   end
+
+  def enabled_dingtalk?
+    defined?(OmniAuth::Strategies::Dingtalk) && Setting.dingtalk[:enabled]
+  end
 end

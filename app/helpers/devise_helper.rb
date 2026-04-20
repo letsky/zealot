@@ -11,11 +11,11 @@ module DeviseHelper
     icon = (key == 'openidconnect') ? 'openid' : key
 
     icon_element = case key
-                   when 'gitea' 
+                   when 'gitea', 'dingtalk'
                      vite_image_tag("images/icons/#{icon}.svg", class: 'w-4 h-4 mr-0.5')
                    when 'feishu'
                      vite_image_tag("images/icons/#{icon}.png", class: 'w-4 h-4')
-                   else 
+                   else
                      content_tag(:i, nil, class: "fa-brands fa-#{icon}")
                    end
 

@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 require_relative '../../lib/omni_auth/strategies/gitea'
+require_relative '../../lib/omni_auth/strategies/dingtalk'
 
 FEISHU_OMNIAUTH_SETUP = lambda do |env|
   env['omniauth.strategy'].options[:client_id] = Setting.feishu[:app_id]
@@ -82,6 +83,12 @@ GITEA_OMNIAUTH_SETUP = lambda do |env|
       token_url: URI.join(site, '/login/oauth/access_token').to_s
     }
   end
+end
+
+DINGTALK_OMNIAUTH_SETUP = lambda do |env|
+  strategy = env['omniauth.strategy']
+  strategy.options[:client_id] = Setting.dingtalk[:app_id]
+  strategy.options[:client_secret] = Setting.dingtalk[:app_secret]
 end
 
 # Use this hook to configure devise mailer, warden hooks and so forth.
@@ -397,6 +404,7 @@ Devise.setup do |config|
   config.omniauth :openid_connect, setup: OIDC_OMNIAUTH_SETUP
   config.omniauth :github, setup: GITHUB_OMNIAUTH_SETUP
   config.omniauth :gitea, setup: GITEA_OMNIAUTH_SETUP
+  config.omniauth :dingtalk, setup: DINGTALK_OMNIAUTH_SETUP
 end
 
 module SafeStoreLocation
